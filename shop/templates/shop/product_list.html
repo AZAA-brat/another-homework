@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Товары{% endblock %}
+
+{% block content %}
+  <div class="page__header">
+    <h1>Товары</h1>
+    <a class="button" href="{% url 'product_add' %}">Добавить товар</a>
+  </div>
+
+  <div class="product-grid">
+    {% for product in products %}
+      <article class="product-card">
+        <a href="{{ product.get_absolute_url }}">
+          <img class="product-card__image" src="{{ product.image.url }}" alt="{{ product.name }}">
+        </a>
+        <div class="product-card__body">
+          <h2 class="product-card__title">
+            <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+          </h2>
+          <p class="product-card__price">{{ product.price }} ₽</p>
+          {% if product.description %}
+            <p class="product-card__description">{{ product.description|truncatechars:80 }}</p>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}
+      <p class="empty">Товаров пока нет. Добавьте первый товар!</p>
+    {% endfor %}
+  </div>
+{% endblock %}

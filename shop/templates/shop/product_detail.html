@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+  <article class="product-detail">
+    <img class="product-detail__image" src="{{ product.image.url }}" alt="{{ product.name }}">
+    <div class="product-detail__body">
+      <h1>{{ product.name }}</h1>
+      <p class="product-detail__price">{{ product.price }} ₽</p>
+      {% if product.description %}
+        <div class="product-detail__description">{{ product.description|linebreaks }}</div>
+      {% endif %}
+      <p><a class="button button--ghost" href="{% url 'product_list' %}">← К списку товаров</a></p>
+    </div>
+  </article>
+{% endblock %}

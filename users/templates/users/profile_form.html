@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Мой профиль{% endblock %}
+
+{% block content %}
+  <h1>Мой профиль</h1>
+
+  {% if form.instance.avatar %}
+    <img class="avatar avatar--large" src="{{ form.instance.avatar.url }}" alt="Аватар {{ user.username }}">
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="form-card">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+      <div class="form-field">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}
+          <small class="form-field__hint">{{ field.help_text }}</small>
+        {% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+
+    <div class="form-actions">
+      <button class="button" type="submit">Сохранить профиль</button>
+      <a class="button button--ghost" href="{% url 'product_list' %}">На главную</a>
+    </div>
+  </form>
+{% endblock %}
